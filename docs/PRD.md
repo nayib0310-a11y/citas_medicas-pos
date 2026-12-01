@@ -84,45 +84,72 @@ Lo que NO vas a construir:
 
 Diagrama entidad-relación y tablas PostgreSQL con tipos, claves y restricciones.
 
-```mermaid
-erDiagram
-    SPECIALTY ||--o{ DOCTOR : agrupa
-    DOCTOR ||--o{ SCHEDULE_BLOCK : define
-    PATIENT ||--o{ APPOINTMENT : reserva
-    SCHEDULE_BLOCK ||--o| APPOINTMENT : ocupa
+ Modelo de datos inicial (SQL)
 
-    SPECIALTY {
-        int id PK
-        text name
-    }
-    DOCTOR {
-        int id PK
-        int specialty_id FK
-        text full_name
-        text license_number
-        text office_location
-    }
-    PATIENT {
-        int id PK
-        text full_name
-        text email
-        text phone
-    }
-    SCHEDULE_BLOCK {
-        int id PK
-        int doctor_id FK
-        timestamptz starts_at
-        timestamptz ends_at
-        boolean is_available
-    }
-    APPOINTMENT {
-        int id PK
-        int patient_id FK
-        int schedule_block_id FK
-        text status
-        text reason
-        timestamptz created_at
-    }
+El esquema relacional soporta el directorio de especialistas, la disponibilidad por bloques horarios y la reserva de citas sin doble agendamiento.
+
+```sql
+CREATE TABLE especialidades (
+  id SERIAL PRIMARY KEY,
+  nombre VARCHAR(80) NOT NULL UNIQUE
+);
+
+CREATE TABLE consultorios (
+  id SERIAL PRIMARY KEY,
+  nombre VARCHAR(120) NOT NULL,
+  zona VARCHAR(80) NOT NULL,
+  direccion VARCHAR(200) NOT NULL
+);
+
+CREATE TABLE medicos (
+  id SERIAL PRIMARY KEY,
+  slug VARCHAR(100) NOT NULL UNIQUE,
+  nombre VARCHAR(120) NOT NULL,
+  colegiatura VARCHAR(40) NOT NULL UNIQUE,
+  especialidad_id INT NOT NULL REFERENCES especialidades(id),
+  consultorio_id INT NOT NULL REFERENCES consultorios(id),
+  atiende_presencial BOOLEAN NOT NULL DEFAULT TRUE,
+  atiende_online BOOLEAN NOT NULL DEFAULT FALSE,
+  anios_experiencia SMALLINT NOT NULL DEFAULT 0,
+  biografia TEXT,
+  activo BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE bloques_horarios (
+  id SERIAL PRIMARY KEY,
+  medico_id INT NOT NULL REFERENCES medicos(id) ON DELETE CASCADE,
+  fecha DATE NOT NULL,
+  hora_inicio TIME NOT NULL,
+  hora_fin TIME NOT NULL,
+  disponible BOOLEAN NOT NULL DEFAULT TRUE,
+  CONSTRAINT uq_medico_fecha_hora UNIQUE (medico_id, fecha, hora_inicio),
+  CONSTRAINT chk_rango_horario CHECK (hora_fin > hora_inicio)
+);
+
+CREATE TABLE pacientes (
+  id SERIAL PRIMARY KEY,
+  nombre_completo VARCHAR(120) NOT NULL,
+  correo VARCHAR(120) UNIQUE,
+  telefono VARCHAR(30),
+  creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE citas (
+  id SERIAL PRIMARY KEY,
+  codigo_confirmacion VARCHAR(20) NOT NULL UNIQUE,
+  paciente_id INT NOT NULL REFERENCES pacientes(id),
+  bloque_id INT NOT NULL REFERENCES bloques_horarios(id),
+  modalidad VARCHAR(20) NOT NULL CHECK (modalidad IN ('presencial', 'online')),
+  motivo_consulta TEXT,
+  estado VARCHAR(20) NOT NULL DEFAULT 'confirmada'
+    CHECK (estado IN ('confirmada', 'cancelada', 'completada')),
+  creada_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Regla de negocio: un bloque horario solo puede tener una cita activa a la vez
+CREATE UNIQUE INDEX uq_cita_activa_por_bloque
+  ON citas (bloque_id)
+  WHERE estado = 'confirmada';
 
 ## 9. Reto técnico distintivo
 Agenda por bloques + búsqueda binaria de disponibilidad: cada médico genera su agenda dividida en bloques discretos de duración fija (por ejemplo, 30 minutos) almacenados y consultados en orden cronológico ascendente por starts_at. Cuando un paciente busca disponibilidad a partir de una fecha y hora objetivo, el módulo src/availability aplica búsqueda binaria ($O(\log n)$) sobre los bloques ordenados del médico para saltar directamente al primer bloque válido igual o posterior a la hora solicitada y comprobar disponibilidad sin recorrer linealmente toda la agenda, manteniendo respuestas rápidas incluso con 10.000 bloques cargados. A nivel de base de datos, se reforzará la integridad con índices por (doctor_id, starts_at) y una restricción de unicidad sobre el bloque asignado para evitar reservas simultáneas.

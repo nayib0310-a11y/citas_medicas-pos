@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consulta el perfil del especialista en MedNova y selecciona un bloque horario disponible.">
+  <title>Perfil del especialista · MedNova</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%238B00FF'/%3E%3Cline x1='12' y1='4' x2='12' y2='20' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M9.5 7.5C14.5 7.5 14.5 11.5 9.5 12C5.5 12.4 15.5 15.5 10.5 18.5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body data-page="medico">
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="MedNova, ir al inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" focusable="false">
+            <line x1="12" y1="3" x2="12" y2="21" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="4" r="1.8" fill="#C084FC"/>
+            <path d="M9.5 7.5C14.5 7.5 14.5 11.5 9.5 12C5.5 12.4 15.5 15.5 10.5 18.5" stroke="#F8FAFC" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="9.2" cy="7.5" r="1.2" fill="#C084FC"/>
+          </svg>
+        </span>
+        <span>Med<span class="brand-accent">Nova</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a class="nav-link" href="index.html">Inicio</a>
+        <a class="nav-link" href="resultados.html">Especialistas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <nav aria-label="Ruta de navegación">
+      <ol class="breadcrumb">
+        <li><a href="index.html">Inicio</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="resultados.html">Especialistas</a></li>
+        <li aria-hidden="true">/</li>
+        <li id="crumb-doctor" aria-current="page">Especialista</li>
+      </ol>
+    </nav>
+
+    <div class="profile-layout">
+      <div class="profile-main">
+        <section id="doctor-profile-card" class="card" aria-label="Información del especialista"></section>
+
+        <section class="card profile-section" aria-labelledby="titulo-servicios">
+          <h2 id="titulo-servicios">Servicios y duración estimada</h2>
+          <ul id="doctor-services" class="services-list"></ul>
+        </section>
+
+        <section class="card profile-section" aria-labelledby="titulo-resenas">
+          <h2 id="titulo-resenas">Opiniones de pacientes</h2>
+          <div id="doctor-reviews"></div>
+        </section>
+      </div>
+
+      <aside class="card booking-aside" aria-labelledby="titulo-agenda">
+        <h2 id="titulo-agenda">Agenda tu bloque horario</h2>
+        <p class="booking-note">Selecciona un día y una hora disponible. No requiere inicio de sesión ni pagos en línea.</p>
+
+        <div class="field" style="margin-bottom: 14px;">
+          <label for="booking-modalidad">Modalidad</label>
+          <select id="booking-modalidad" name="modalidad"></select>
+        </div>
+
+        <div id="day-tabs" class="day-tabs" role="group" aria-label="Seleccionar día"></div>
+        <div id="slots-grid" class="slots-grid" role="group" aria-label="Bloques horarios disponibles"></div>
+
+        <div id="selected-slot-banner" class="selected-banner" aria-live="polite"></div>
+
+        <form id="booking-form" class="confirm-form">
+          <div class="field">
+            <label for="paciente-nombre">Nombre del paciente</label>
+            <input type="text" id="paciente-nombre" name="paciente" required placeholder="Ej. Ana Morales">
+          </div>
+
+          <div class="field">
+            <label for="paciente-motivo">Motivo de consulta (opcional)</label>
+            <textarea id="paciente-motivo" name="motivo" placeholder="Ej. Control general o revisión de resultados"></textarea>
+          </div>
+
+          <button type="submit" id="confirm-booking-btn" class="btn btn-primary btn-full" disabled>Confirmar cita de prueba</button>
+        </form>
+
+        <div id="confirmation-area" aria-live="polite"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 MedNova · Reserva por bloques sin doble agendamiento</span>
+      <a href="resultados.html">Explorar más especialistas</a>
+    </div>
+  </footer>
+</body>
+</html>
