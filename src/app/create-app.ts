@@ -9,6 +9,8 @@ import type { Pool } from '../shared/db.ts';
 import { logger } from '../shared/logger.ts';
 import { createTaskRepository } from '../tasks/task.repository.ts';
 import { createTaskRouter } from '../tasks/task.routes.ts';
+import { createAppointmentRepository } from '../appointments/appointment.repository.ts';
+import { createAppointmentRouter } from '../appointments/appointment.routes.ts';
 import { createSpecialtyRepository } from '../specialties/specialty.repository.ts';
 import { createSpecialtyRouter } from '../specialties/specialty.routes.ts';
 import { createDoctorRepository } from '../doctors/doctor.repository.ts';
@@ -60,6 +62,7 @@ export function createApp({ pool }: { pool: Pool }) {
 
   // Una línea por funcionalidad. Cuando agregues src/sales, aquí va /api/sales.
   app.use('/api/tasks', createTaskRouter(createTaskRepository(pool)));
+  app.use('/api/appointments', createAppointmentRouter(createAppointmentRepository(pool)));
   app.use('/api/specialties', createSpecialtyRouter(createSpecialtyRepository(pool)));
   app.use('/api/doctors', createDoctorRouter(createDoctorRepository(pool)));
   app.use('/api/patients', createPatientRouter(createPatientRepository(pool)));
