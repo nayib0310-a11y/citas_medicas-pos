@@ -3,9 +3,10 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  root: 'src/app/web',
+  // La interfaz del producto es clon/; src/app/web conserva el ejemplo de la plantilla.
+  root: 'clon',
   build: {
-    outDir: '../../../dist/web',
+    outDir: '../dist/web',
     emptyOutDir: true,
   },
   server: {
