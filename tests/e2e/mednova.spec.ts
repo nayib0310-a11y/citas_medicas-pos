@@ -11,7 +11,7 @@ test('busca especialistas desde la portada de MedNova', async ({ page }) => {
 
   await expect(page).toHaveURL(/resultados\.html\?especialidad=Cardiolog%C3%ADa&zona=Chacao/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Cardiología');
-  await expect(page.getByRole('link', { name: /Dra\./ }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Ver perfil y más horas' }).first()).toBeVisible();
 });
 
 test('abre el perfil y muestra modalidad y agenda', async ({ page }) => {
