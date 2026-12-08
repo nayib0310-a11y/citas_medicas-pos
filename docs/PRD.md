@@ -150,6 +150,27 @@ CREATE TABLE citas (
 CREATE UNIQUE INDEX uq_cita_activa_por_bloque
   ON citas (bloque_id)
   WHERE estado = 'confirmada';
+```
+
+```mermaid
+erDiagram
+  SPECIALTIES ||--o{ DOCTOR_SPECIALTIES : clasifica
+  DOCTORS ||--o{ DOCTOR_SPECIALTIES : posee
+  OFFICES ||--o{ DOCTORS : recibe
+  DOCTORS ||--o{ SCHEDULE_BLOCKS : agenda
+  PATIENTS ||--o{ APPOINTMENTS : reserva
+  SCHEDULE_BLOCKS ||--o| APPOINTMENTS : ocupa
+  SPECIALTIES { int id PK string name UK }
+  DOCTORS { int id PK string slug UK string license UK int office_id FK }
+  DOCTOR_SPECIALTIES { int doctor_id PK,FK int specialty_id PK,FK }
+  OFFICES { int id PK string name string zone string address }
+  PATIENTS { int id PK string full_name string email UK string phone }
+  SCHEDULE_BLOCKS { int id PK int doctor_id FK datetime starts_at datetime ends_at }
+  APPOINTMENTS { int id PK string confirmation_code UK int patient_id FK int block_id FK string status }
+```
+
+Sprint 2 amplía el esquema inicial con siete tablas, incluidas restricciones `NOT NULL`, `UNIQUE`
+y `CHECK`; el puente `doctor_specialties` materializa la relación muchos a muchos.
 
 ## 9. Reto técnico distintivo
 Agenda por bloques + búsqueda binaria de disponibilidad: cada médico genera su agenda dividida en bloques discretos de duración fija (por ejemplo, 30 minutos) almacenados y consultados en orden cronológico ascendente por starts_at. Cuando un paciente busca disponibilidad a partir de una fecha y hora objetivo, el módulo src/availability aplica búsqueda binaria ($O(\log n)$) sobre los bloques ordenados del médico para saltar directamente al primer bloque válido igual o posterior a la hora solicitada y comprobar disponibilidad sin recorrer linealmente toda la agenda, manteniendo respuestas rápidas incluso con 10.000 bloques cargados. A nivel de base de datos, se reforzará la integridad con índices por (doctor_id, starts_at) y una restricción de unicidad sobre el bloque asignado para evitar reservas simultáneas.
