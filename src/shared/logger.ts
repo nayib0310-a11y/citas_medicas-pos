@@ -1,7 +1,7 @@
 // Registro mínimo. `debug` solo escribe cuando DEBUG=true (historia H2.2).
 // En producción no debe aparecer ningún mensaje de depuración.
 
-const debugEnabled = process.env.DEBUG === 'true';
+const debugEnabled = process.env.NODE_ENV !== 'production' && process.env.DEBUG === 'true';
 
 function stamp(): string {
   return new Date().toISOString();
