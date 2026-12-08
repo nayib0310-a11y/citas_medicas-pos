@@ -20,7 +20,7 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: 'node db/migrate.ts && npm run build && node src/app/server.ts',
+    command: 'node db/migrate.ts && npm run seed && npm run build && node src/app/server.ts',
     url: 'http://localhost:3100/api/health',
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
