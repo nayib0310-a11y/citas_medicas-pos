@@ -76,8 +76,8 @@ Sin leer una línea de código se sabe que es un sistema de ventas. Con capas t�
 
 ```mermaid
 flowchart LR
-  U[Navegador] -->|HTTP| W[app/web<br/>main.ts]
-  W --> V[funcionalidad/*.view.ts<br/>*.api.ts]
+  U[Navegador] -->|MedNova| W[clon/*.html · js/app.js]
+  W --> V[appointments/appointment.view.ts<br/>appointment.api.ts]
   V -->|fetch /api| R[funcionalidad/*.routes.ts]
   R --> P[funcionalidad/*.repository.ts]
   P -->|SQL parametrizado| D[(PostgreSQL)]
@@ -85,3 +85,26 @@ flowchart LR
 ```
 
 Actualiza esta sección con las funcionalidades de tu producto (historia H2.1).
+
+## Funcionalidades de citas médicas (Sprint 2)
+
+Las carpetas siguientes se agregan junto a `tasks/`, conservando el ejemplo original de la
+plantilla y las pantallas del Sprint 1 en `clon/`.
+
+| Funcionalidad | Carpeta | Modelo añadido |
+| --- | --- | --- |
+| Especialidades | `src/specialties` | modelo, repositorio, rutas, API y vista |
+| Médicos | `src/doctors` | modelo, repositorio, rutas, API y vista |
+| Pacientes | `src/patients` | modelo, repositorio, rutas, API y vista |
+| Agenda | `src/schedules` | modelo, repositorio, rutas, API y vista |
+| Disponibilidad | `src/availability` | modelo, repositorio, rutas, API y vista |
+| Citas | `src/appointments` | modelo, repositorio, rutas, API REST y vista de reserva |
+
+La integración de citas se monta en `/api/appointments`; la funcionalidad `tasks` y sus rutas
+continúan disponibles. La web independiente de MedNova está en `clon/`; Vite usa esa carpeta
+como raíz de desarrollo y la compila a `dist/web`. Sus tres pantallas se conservan y consultan
+las APIs de especialidades, médicos y disponibilidad. El formulario de reserva de `medico.html`
+usa `src/appointments/appointment.view.ts` y `appointment.api.ts` para guardar pacientes y citas
+en PostgreSQL. `src/app/web/` conserva la pantalla de ejemplo de la plantilla. Cada funcionalidad
+mantiene sus tipos Zod, SQL parametrizado, rutas y adaptadores de API/vista en su carpeta; `app/`
+solo monta las rutas y el frontend de MedNova importa los adaptadores de cada funcionalidad.
