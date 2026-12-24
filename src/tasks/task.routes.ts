@@ -8,12 +8,13 @@
 //   DELETE /api/tasks/:id   204 sin contenido · 404
 import { Router } from 'express';
 import { z } from 'zod';
+import type { OperationLog } from '../shared/operation-log.ts';
 import { TaskInput } from './task.model.ts';
 import type { TaskRepository } from './task.repository.ts';
 
 const IdParam = z.coerce.number().int().positive();
 
-export function createTaskRouter(tasks: TaskRepository): Router {
+export function createTaskRouter(tasks: TaskRepository, operationLog?: OperationLog): Router {
   const router = Router();
 
   router.get('/', async (_req, res) => {
@@ -31,7 +32,9 @@ export function createTaskRouter(tasks: TaskRepository): Router {
 
   router.post('/', async (req, res) => {
     const input = TaskInput.parse(req.body);
-    res.status(201).json(await tasks.create(input));
+    const created = await tasks.create(input);
+    await operationLog?.write({ action: 'create', entity: 'tasks', id: created.id });
+    res.status(201).json(created);
   });
 
   router.put('/:id', async (req, res) => {
@@ -40,11 +43,14 @@ export function createTaskRouter(tasks: TaskRepository): Router {
       res.status(404).json({ error: 'Tarea no encontrada' });
       return;
     }
+    await operationLog?.write({ action: 'update', entity: 'tasks', id: task.id });
     res.json(task);
   });
 
   router.delete('/:id', async (req, res) => {
-    const removed = await tasks.remove(IdParam.parse(req.params.id));
+    const id = IdParam.parse(req.params.id);
+    const removed = await tasks.remove(id);
+    if (removed) await operationLog?.write({ action: 'delete', entity: 'tasks', id });
     res.status(removed ? 204 : 404).end();
   });
 
