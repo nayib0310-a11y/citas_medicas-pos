@@ -31,9 +31,14 @@
 - **Bonus H3.5 (Medición de memoria):**
   - Creada la guía y plantilla de resultados en `docs/memoria.md`.
 
-## Pendiente del estudiante antes de abrir PR y crear release `v0.3.0`
+- **Estructuras de datos (H3.1, H3.3, H3.4):**
+  - `src/shared/structures/linked-list.ts`: `DoublyLinkedList<T>` con punteros `#head`, `#tail` y reconexión bidireccional en `removeAt`.
+  - `src/shared/structures/queue.ts`: `Queue<T>` FIFO con nodos enlazados (`enqueue` y `dequeue` en `O(1)`).
+  - `src/shared/structures/hash-table.ts`: `HashTable<V>` con hash DJB2, encadenamiento por cubetas y *rehash* automático al superar el factor de carga `0.75`.
+  - Todas las pruebas de `tests/unit/structures.test.ts` (incluyendo 100.000 elementos en `Queue` y 10.000 claves en `HashTable`) pasan en verde.
 
-1. Implementar a mano `src/shared/structures/linked-list.ts` (H3.1), `src/shared/structures/queue.ts` (H3.3) y `src/shared/structures/hash-table.ts` (H3.4) hasta que `npm run check` quede 100 % en verde.
-2. Abrir Docker Desktop, levantar PostgreSQL (`docker compose up -d --wait`) y correr `npm run test:integration` y `npm run test:e2e`.
-3. (Bonus H3.5) Tomar las capturas en Chrome DevTools → Memory y completar la tabla en `docs/memoria.md`.
-4. Grabar el video de 2 minutos mostrando las estructuras funcionando en MedNova y las pruebas en verde.
+## Pendiente antes de la defensa
+
+1. Abrir Docker Desktop, levantar PostgreSQL (`docker compose up -d --wait`) y correr `npm run test:integration` y `npm run test:e2e`.
+2. (Bonus H3.5) Tomar las capturas en Chrome DevTools → Memory y completar la tabla en `docs/memoria.md`.
+3. Grabar el video de 2 minutos mostrando las estructuras funcionando en MedNova y las pruebas en verde.
