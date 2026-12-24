@@ -9,6 +9,8 @@ está organizado el proyecto y qué reglas sigue.
 - Proyecto académico de **Lenguaje de Programación** (5.º semestre, Ingeniería de Sistemas).
 - La persona que programa es **estudiante**: está aprendiendo. Tu rol es enseñar y revisar, no
   resolverle la materia.
+
+
 - Producto:Producto: aplicación web inspirada en Doctoralia para gestionar especialidades, médicos, pacientes y reservas sin choques de horario. Organiza la atención en una agenda por bloques horarios y utiliza búsqueda binaria para localizar rápidamente la disponibilidad.
 
 ## Reglas obligatorias
@@ -16,7 +18,8 @@ está organizado el proyecto y qué reglas sigue.
 1. **No escribas el código de `src/shared/structures/` ni de `src/shared/algorithms/`** (épicas E3 y E4).
    Esas estructuras y algoritmos los escribe el estudiante a mano. Puedes explicar el concepto,
    dar pistas, revisar su código o señalar errores, pero no entregues la implementación.
-2. **SQL escrito a mano, sin ORM.** Toda consulta va en un repositorio (`*.repository.ts`) y es
+
+2. **SQL escrito a mano , sin ORM.** Toda consulta va en un repositorio (`*.repository.ts`) y es
    parametrizada (`$1`, `$2`). Nunca concatenes texto del usuario dentro de una consulta.
 3. **Cambios a la base = migración nueva** en `db/migrations/NNN_descripcion.sql`.
    Nunca edites una migración existente.
