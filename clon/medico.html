@@ -58,11 +58,62 @@
           <h2 id="titulo-resenas">Opiniones de pacientes</h2>
           <div id="doctor-reviews"></div>
         </section>
+
+        <section id="doctor-history-section" class="card profile-section" aria-labelledby="titulo-historial">
+          <div class="tool-panel-head">
+            <h2 id="titulo-historial">Historial navegable de especialistas visitados</h2>
+            <span class="badge">Lista doblemente enlazada</span>
+          </div>
+          <div class="history-nav-actions">
+            <a id="history-prev-link" class="btn btn-secondary btn-sm" hidden>← Especialista anterior</a>
+            <a id="history-next-link" class="btn btn-secondary btn-sm" hidden>Especialista siguiente →</a>
+          </div>
+          <div id="doctor-history-list" class="history-chips"></div>
+        </section>
+
+        <section id="waiting-queue-section" class="card profile-section" aria-labelledby="titulo-sala-espera">
+          <div class="tool-panel-head">
+            <h2 id="titulo-sala-espera">Sala de espera · Cola FIFO de turnos</h2>
+            <span id="waiting-queue-count" class="badge badge-accent">0 en espera</span>
+          </div>
+          <p class="booking-note">Cada cita confirmada entra al final de la cola y el especialista atiende en orden estricto de llegada (FIFO).</p>
+          <div class="history-toolbar">
+            <button type="button" id="attend-next-turn-btn" class="btn btn-primary btn-sm" disabled>Atender siguiente turno</button>
+            <button type="button" id="enqueue-walkin-btn" class="btn btn-secondary btn-sm">Registrar llegada presencial</button>
+          </div>
+          <div id="waiting-queue-status" class="tool-status" aria-live="polite"></div>
+          <ol id="waiting-queue-list" class="queue-list"></ol>
+        </section>
+
+        <section id="schedule-csv-section" class="card profile-section" aria-labelledby="titulo-csv-agenda">
+          <details>
+            <summary id="titulo-csv-agenda" class="tool-summary">Gestión masiva de agenda (CSV) y respaldo JSON</summary>
+            <p class="booking-note">Exporta los bloques horarios actuales o importa un archivo CSV con columnas <code>doctor_id,starts_at,ends_at</code>.</p>
+            <div class="history-toolbar">
+              <a id="export-csv-link" class="btn btn-secondary btn-sm" href="/api/schedule-blocks/export" download>Exportar bloques CSV</a>
+              <button type="button" id="create-json-backup-btn" class="btn btn-secondary btn-sm">Generar respaldo JSON</button>
+            </div>
+            <form id="csv-import-form" class="tool-inline-form" style="margin-top: 14px;">
+              <div class="field">
+                <label for="csv-file-input">Archivo CSV de bloques horarios</label>
+                <input type="file" id="csv-file-input" accept=".csv,text/csv">
+              </div>
+              <button type="submit" id="import-csv-btn" class="btn btn-primary btn-sm">Importar CSV</button>
+            </form>
+            <div id="csv-import-status" class="tool-status" aria-live="polite"></div>
+          </details>
+        </section>
       </div>
 
       <aside class="card booking-aside" aria-labelledby="titulo-agenda">
         <h2 id="titulo-agenda">Agenda tu bloque horario</h2>
         <p class="booking-note">Selecciona un día y una hora disponible. No requiere inicio de sesión ni pagos en línea.</p>
+
+        <div class="history-toolbar" role="group" aria-label="Deshacer o rehacer selección" style="margin-bottom: 12px;">
+          <button type="button" id="undo-booking-btn" class="btn btn-secondary btn-sm" disabled title="Deshacer selección (Ctrl+Z)">Deshacer (Ctrl+Z)</button>
+          <button type="button" id="redo-booking-btn" class="btn btn-secondary btn-sm" disabled title="Rehacer selección (Ctrl+Y)">Rehacer (Ctrl+Y)</button>
+        </div>
+        <p id="booking-history-status" class="tool-status" aria-live="polite"></p>
 
         <div class="field" style="margin-bottom: 14px;">
           <label for="booking-modalidad">Modalidad</label>

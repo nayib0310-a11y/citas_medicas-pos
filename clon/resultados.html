@@ -68,8 +68,36 @@
     <section class="container" aria-live="polite">
       <div class="results-summary">
         <h1 id="results-title">Especialistas disponibles</h1>
-        <button type="button" id="reset-filters" class="btn btn-secondary">Limpiar filtros</button>
+        <div class="history-toolbar" role="group" aria-label="Acciones de filtros">
+          <button type="button" id="undo-filters-btn" class="btn btn-secondary btn-sm" disabled title="Deshacer cambio de filtros (Ctrl+Z)">Deshacer (Ctrl+Z)</button>
+          <button type="button" id="redo-filters-btn" class="btn btn-secondary btn-sm" disabled title="Rehacer cambio de filtros (Ctrl+Y)">Rehacer (Ctrl+Y)</button>
+          <button type="button" id="reset-filters" class="btn btn-secondary">Limpiar filtros</button>
+        </div>
       </div>
+      <p id="filters-history-status" class="tool-status" aria-live="polite"></p>
+
+      <section id="quick-hash-panel" class="card tool-panel" aria-labelledby="hash-lookup-title">
+        <div class="tool-panel-head">
+          <h2 id="hash-lookup-title">Búsqueda directa por colegiatura o identificador</h2>
+          <span id="hash-index-badge" class="badge badge-accent">Tabla Hash O(1)</span>
+        </div>
+        <form id="hash-lookup-form" class="tool-inline-form">
+          <div class="field">
+            <label for="hash-lookup-input">Colegiatura o slug del especialista</label>
+            <input type="text" id="hash-lookup-input" placeholder="Ej. dra-camila-rojas o MP-1001" autocomplete="off">
+          </div>
+          <button type="submit" id="hash-lookup-btn" class="btn btn-primary">Buscar en O(1)</button>
+        </form>
+        <div id="hash-lookup-result" class="tool-status" aria-live="polite"></div>
+      </section>
+
+      <section id="visited-history-bar" class="card tool-panel" aria-labelledby="visited-history-title" hidden>
+        <div class="tool-panel-head">
+          <h2 id="visited-history-title">Especialistas visitados recientemente</h2>
+          <span class="badge">Lista doblemente enlazada</span>
+        </div>
+        <div id="visited-history-list" class="history-chips"></div>
+      </section>
 
       <div id="results-list" class="results-list"></div>
     </section>
